@@ -1,0 +1,152 @@
+/* ============================================
+   The Toothy Moose — Valley Pediatric Dentistry
+   Foundation (Tailwind v4)
+   Build: npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch
+   Palette: dental blue primary + fresh mint accents (Medicore style)
+   ============================================ */
+@import "tailwindcss";
+
+@source "../*.html";
+@source "./main.js";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  --color-teal: #0284c7;        /* dental blue primary */
+  --color-teal-2: #0369a1;
+  --color-deep: #0b2545;        /* dark text / dark sections */
+  --color-aqua: #e0f2fe;        /* soft tint */
+  --color-foam: #f5faff;        /* page background */
+  --color-coral: #0d9488;       /* fresh mint accent (was orange) */
+  --color-sun: #5eead4;         /* light mint highlight (was yellow) */
+  --color-blush: #ccfbf1;
+  --color-ink-soft: #5b6b7f;
+
+  --radius-4xl: 2rem;
+
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-marquee-rev: marquee 45s linear infinite reverse;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-bob: bob 3.2s ease-in-out infinite;
+  --animate-wiggle: wiggle 2.8s ease-in-out infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-pop: pop .6s cubic-bezier(.3,1.6,.5,1) both;
+  --animate-bubble: bubble 12s linear infinite;
+
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+  @keyframes wiggle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+  @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes bubble {
+    0% { transform: translateY(0) scale(.8); opacity: 0; }
+    10% { opacity: .7; }
+    100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+  }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { @apply bg-foam font-sans text-deep antialiased; overflow-x: clip; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  ::selection { @apply bg-sun text-deep; }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 md:px-8; }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-teal/15 bg-white px-4 py-1.5 text-xs font-bold tracking-wider text-teal uppercase;
+  }
+  .chip-dark { @apply border-white/15 bg-white/10 text-sun; }
+
+  .h1 { @apply font-display text-5xl leading-[1] font-extrabold md:text-7xl lg:text-[5.5rem]; }
+  .h2 { @apply font-display text-4xl leading-[1.08] font-bold md:text-5xl; }
+  .hl { @apply relative inline-block text-teal; }
+  .hl::after {
+    content: ""; @apply absolute -bottom-1 left-0 -z-10 h-3 w-full origin-left scale-x-0 rounded-full bg-sun/70 transition-transform duration-700;
+  }
+  .in .hl::after, .loaded .hl::after, .hl.in::after { @apply scale-x-100; }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 active:scale-95;
+  }
+  .btn svg { @apply transition-transform duration-300; }
+  .btn:hover svg { @apply translate-x-1; }
+  .btn-teal { @apply bg-teal text-white shadow-[0_14px_30px_-12px_rgb(2_132_199/.8)] hover:bg-teal-2; }
+  .btn-coral { @apply bg-coral text-white shadow-[0_14px_30px_-12px_rgb(13_148_136/.8)] hover:brightness-105; }
+  .btn-white { @apply bg-white text-deep hover:bg-aqua; }
+  .btn-line { @apply border-2 border-deep/10 bg-white hover:border-teal hover:text-teal; }
+
+  .card { @apply rounded-4xl bg-white p-7 transition-all duration-500; }
+  .lift { @apply hover:-translate-y-2 hover:shadow-[0_30px_60px_-30px_rgb(11_37_69/.35)]; }
+
+  .spot { position: relative; overflow: hidden; isolation: isolate; }
+  .spot::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgb(94 234 212 / .22), transparent 70%);
+  }
+  .spot:hover::before { opacity: 1; }
+  .tilt { @apply transition-transform duration-300 ease-out will-change-transform; }
+
+  .zoom { @apply overflow-hidden; }
+  .zoom img { @apply transition-transform duration-[1100ms] ease-out; }
+  .zoom:hover img { @apply scale-110; }
+
+  .nav-a { @apply rounded-full px-4 py-2 text-sm font-bold text-deep/70 transition hover:bg-aqua hover:text-teal; }
+  .nav-a.active { @apply bg-aqua text-teal; }
+
+  .field {
+    @apply w-full rounded-2xl border-2 border-transparent bg-foam px-4 py-3.5 text-sm outline-none transition placeholder:text-ink-soft/60 focus:border-teal focus:bg-white focus:ring-4 focus:ring-teal/15;
+  }
+  .label { @apply mb-2 block text-xs font-bold tracking-wider text-ink-soft uppercase; }
+
+  .day-chip {
+    @apply cursor-pointer rounded-2xl border-2 border-transparent bg-foam px-2 py-3 text-center text-sm font-bold transition hover:border-teal hover:text-teal;
+  }
+  .day-chip.is-active { @apply border-teal bg-teal text-white animate-pop; }
+  .day-chip.is-off { @apply cursor-not-allowed opacity-40 line-through; }
+
+  .tab { @apply rounded-full px-5 py-2.5 text-sm font-bold text-deep/60 transition hover:text-deep; }
+  .tab.is-active { @apply bg-coral text-white; }
+}
+
+/* ---------- Animation utilities ---------- */
+@layer utilities {
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.34,1.3,.5,1);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal-l { transform: translateX(-60px); }
+  .reveal-r { transform: translateX(60px); }
+  .reveal-z { transform: scale(.85); }
+  .reveal-pop { transform: scale(.6) rotate(-6deg); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .w-up { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .06em; }
+  .w-up > span { display: inline-block; transform: translateY(110%); transition: transform 1s cubic-bezier(.34,1.4,.5,1); transition-delay: var(--d, 0ms); }
+  .loaded .w-up > span { transform: none; }
+
+  /* blob-shaped image reveal */
+  .blob-reveal { clip-path: circle(0% at 50% 50%); transition: clip-path 1.4s cubic-bezier(.7,0,.2,1); }
+  .blob-reveal.in { clip-path: circle(75% at 50% 50%); }
+
+  .fade-x { mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+  .pause-hover:hover { animation-play-state: paused; }
+  .wave-bg {
+    background-image: radial-gradient(circle at 10% 20%, rgb(94 234 212 / .18), transparent 30%),
+                      radial-gradient(circle at 90% 10%, rgb(2 132 199 / .14), transparent 35%),
+                      radial-gradient(circle at 70% 90%, rgb(13 148 136 / .12), transparent 30%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal, .w-up > span { opacity: 1 !important; transform: none !important; }
+  .blob-reveal { clip-path: none !important; }
+}
